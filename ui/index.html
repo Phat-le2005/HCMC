@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATSME v8.1 Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar: Approved List -->
+        <aside class="sidebar glass-panel">
+            <h2>✅ Approved List</h2>
+            <div id="approved-list" class="approved-list">
+                <!-- Approved items will go here -->
+            </div>
+            <button id="btn-export" class="btn-primary">Export Submission CSV</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header glass-panel">
+                <h1>ATSME <span>v8.1</span> Dashboard</h1>
+                <p>Tri-Modal Swarm Architecture (Visual + ASR + OCR)</p>
+            </header>
+
+            <!-- Search Area -->
+            <section class="search-section glass-panel">
+                <div class="search-bar">
+                    <select id="query-type" class="glass-input">
+                        <option value="">Auto Detect</option>
+                        <option value="KIS">Textual KIS</option>
+                        <option value="QnA">Q&A</option>
+                        <option value="TRAKE">TRAKE</option>
+                    </select>
+                    <input type="text" id="query-input" class="glass-input" placeholder="Nhập câu truy vấn (Ví dụ: Người đàn ông nói xin chào)...">
+                    <button id="btn-search" class="btn-primary">Truy xuất</button>
+                </div>
+                
+                <div id="trake-inputs" style="display: none; flex-direction: column; gap: 10px; margin-top: 15px;">
+                    <div id="trake-events-container" style="display: flex; flex-direction: column; gap: 10px;">
+                        <input type="text" class="glass-input trake-event-input" placeholder="E1: Sự kiện 1...">
+                        <input type="text" class="glass-input trake-event-input" placeholder="E2: Sự kiện 2...">
+                    </div>
+                    <button id="btn-add-event" class="btn-secondary" style="align-self: flex-start; margin-top: 5px;">+ Thêm sự kiện</button>
+                </div>
+                
+                <div class="search-status" id="search-status"></div>
+            </section>
+
+            <!-- Results Grid -->
+            <section class="results-section">
+                <div id="results-grid" class="masonry-grid">
+                    <!-- Cards will be injected here by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js?v=6"></script>
+</body>
+</html>
